@@ -38,7 +38,11 @@ export default function Navbar() {
    </Button>
 
 
-        <Box sx={{ display: "flex", alignItems: "center", ml: "auto" }}>
+        <Box   sx={{
+    display: "flex",
+    alignItems: "center",
+    marginInlineStart: "auto"
+  }}>
           <Button color='inherit' component={Link} to ='/'> {t("nav.home")} </Button>
           <Button color='inherit' component={Link} to ='/Cart'>{t("nav.myCart")} </Button>
 

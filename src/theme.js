@@ -27,17 +27,19 @@ const darkPallete = {
   }
 }
 
-export const getTheme = (mode)=>{
+export const getTheme = (mode,direction)=>{
   return createTheme ({
+    direction : direction,
     palette:mode === 'light' ? lightPallete : darkPallete,
     typography: {
       button : {
         textTransform:"capitalize"
-      }
+      }, 
+      fontFamily: direction == "rtl" ? 'cairo' : 'Roboto'
     },
     shape : {
       borderRadius :20
-    }
+    },
   })
 }
 

@@ -19,13 +19,18 @@ const queryClient = new QueryClient();
 export default function App() {
   const mode = useThemeStore((state) => state.mode);
 
-const theme = getTheme(mode);
+
 
 const lang = useLangStore ((state)=> state.language);
-
+const direction = lang == "ar" ? "rtl" : "ltr"
+const theme = getTheme(mode,direction);
 useEffect (()=>{
 i18n.changeLanguage(lang);
-},[lang])
+
+document.documentElement.dir = lang == "ar" ? "rtl" : "ltr";
+document.documentElement.lang=lang
+
+},[lang,direction])
 
   return (
    <ThemeProvider theme={theme}>
