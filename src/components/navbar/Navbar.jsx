@@ -6,10 +6,10 @@ import { useThemeStore } from '../../store/themeStore'
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import { useLangStore } from '../../store/langStore'
-
+import { useTranslation } from 'react-i18next';
 
 export default function Navbar() {
-    
+    const { t } = useTranslation();
   const token = useAuthStore((state) => state.token)
   const logout = useAuthStore((state)=> state.logout)
   const toggleMode = useThemeStore((state) => state.toggleMode);
@@ -34,18 +34,18 @@ export default function Navbar() {
 </Tooltip>
     
    <Button  sx={{ color: "#FFFFFF !important" }}  onClick={toggleLang}>
-              {lang == "en" ? "العربية" : "English"}
+               {t("nav.switchLanguage")}
    </Button>
 
 
-        <Box sx={{flexGrow:1}}>
-          <Button color='inherit' component={Link} to ='/'> Home </Button>
-          <Button color='inherit' component={Link} to ='/Cart'> MyCart </Button>
+        <Box sx={{ display: "flex", alignItems: "center", ml: "auto" }}>
+          <Button color='inherit' component={Link} to ='/'> {t("nav.home")} </Button>
+          <Button color='inherit' component={Link} to ='/Cart'>{t("nav.myCart")} </Button>
 
           {token ? <>
-          <Button color='inherit'  onClick={logout}> Logout</Button>
-          </> : <>    <Button color='inherit'  component={Link} to ='/login'> Login </Button>
-          <Button color='inherit'  component={Link} to ='/register'> Register </Button></>}
+          <Button color='inherit'  onClick={logout}> {t("nav.logout")}</Button>
+          </> : <>    <Button color='inherit'  component={Link} to ='/login'>{t("nav.login")} </Button>
+          <Button color='inherit'  component={Link} to ='/register'> {t("nav.register")} </Button></>}
        
           
         </Box>

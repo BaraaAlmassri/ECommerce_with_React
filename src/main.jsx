@@ -8,6 +8,8 @@ import '@fontsource/poppins/400.css'
 import '@fontsource/poppins/500.css'
 import '@fontsource/poppins/700.css'
 
+import "./i18n.js"
+
 createRoot(document.getElementById('root')).render(
  
     <App />

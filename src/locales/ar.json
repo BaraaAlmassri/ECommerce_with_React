@@ -1,0 +1,28 @@
+
+{
+  "nav": {
+    "home": "الرئيسية",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "logout": "تسجيل الخروج",
+    "switchLanguage": "English",
+    "myCart": "سلتي"
+  },
+  "home": {
+    "categories": "التصنيفات",
+    "products": "المنتجات",
+    "loadCategoriesError": "فشل تحميل التصنيفات",
+    "loadProductsError": "فشل تحميل المنتجات"
+  },
+  "products": {
+    "addToCart": "أضف إلى السلة",
+    "adding...": "جارٍ الإضافة...",
+    "inStock": "متوفر",
+    "outStock": "غير متوفر",
+    "reviews": "التقييمات",
+    "noReviews": "لا توجد تقييمات بعد",
+    "loadProductDetailsError": "فشل تحميل تفاصيل المنتج",
+    "addToCartSuccess": "تمت إضافة المنتج إلى السلة بنجاح",
+    "products":"المنتجات"
+  }
+}

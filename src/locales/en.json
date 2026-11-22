@@ -1,0 +1,28 @@
+
+{
+  "nav": {
+    "home": "Home",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "switchLanguage": "العربية",
+    "myCart": "My Cart"
+  },
+  "home": {
+    "categories": "Categories",
+    "products": "Products",
+    "loadCategoriesError": "Failed to load categories",
+    "loadProductsError": "Failed to load products"
+  },
+  "products": {
+    "addToCart": "Add To Cart",
+    "adding...": "Adding...",
+    "inStock": "In Stock",
+    "outStock": "Out Of Stock",
+    "reviews": "Reviews",
+    "noReviews": "No Reviews Yet",
+    "loadProductDetailsError": "Failed to load product details",
+    "addToCartSuccess": "Product Added To Cart Successfully",
+    "products":"Products"
+  }
+}

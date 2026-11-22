@@ -6,10 +6,10 @@ import ReviewItem from './ReviewItem';
 import useAddToCart from '../../hooks/useAddToCart';
 import { useAuthStore } from '../../store/useAuthStore';
 import { Slide, toast } from 'react-toastify';
-
+import { useTranslation } from 'react-i18next';
 export default function ProductsDetails() {
 
-
+const { t } = useTranslation();
     const token = useAuthStore((state) => state.token)
 
     const navigate = useNavigate()
@@ -21,7 +21,7 @@ export default function ProductsDetails() {
     const { mutate: addToCart, isPending: addToCartPending } = useAddToCart();
     const { data, isPending, isError } = UseProductDetails(id)
     if (isPending) return <CircularProgress></CircularProgress>
-    if (isError) return <Alert severity='error'>Failed to load ProductDetails</Alert>
+    if (isError) return <Alert severity='error'> {t("products.loadProductDetailsError")}</Alert>
 
     console.log(data);
 
@@ -82,11 +82,20 @@ export default function ProductsDetails() {
                     </Typography>
                     <Rating value={data.rate} readOnly></Rating>
                     <Typography variant='h4' color='primary'>${data.price}</Typography>
-                    <Chip label={inStock ? "InStock" : "OutofStock"} color={inStock > 0 ? "success" : "error"}>
+                    <Chip  label={inStock ? t("products.inStock") : t("products.outStock")} color={inStock > 0 ? "success" : "error"}>
 
                     </Chip>
                     <Typography>{data.description}</Typography>
-                    <Button variant='contained' sx={{ mt: 2 }} disabled={!inStock || addToCartPending} onClick={handleAddToCart}>Add to Cart</Button>
+                    <Button
+  variant="contained"
+  sx={{ mt: 2 }}
+  disabled={!inStock || addToCartPending}
+  onClick={handleAddToCart}
+>
+  {addToCartPending
+    ? t("products.adding...")
+    : t("products.addToCart")}
+</Button>
                 </Box>
 
 
