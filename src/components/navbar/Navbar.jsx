@@ -1,12 +1,18 @@
-import { AppBar, Box, Button, Toolbar, Typography } from '@mui/material'
+import { AppBar, Box, Button, IconButton, Toolbar, Tooltip, Typography } from '@mui/material'
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { useAuthStore } from '../../store/useAuthStore'
+import { useThemeStore } from '../../store/themeStore'
+import DarkModeIcon from '@mui/icons-material/DarkMode';
+import LightModeIcon from '@mui/icons-material/LightMode';
+
 
 export default function Navbar() {
     
   const token = useAuthStore((state) => state.token)
   const logout = useAuthStore((state)=> state.logout)
+  const toggleMode = useThemeStore((state) => state.toggleMode);
+  const mode = useThemeStore((state) => state.mode);
 
 
   return (
@@ -16,6 +22,13 @@ export default function Navbar() {
           KaShop
         </Typography>
 
+
+        <Tooltip title = {mode == "light" ?  "DarkMode" : "LightMode"}>
+
+        <IconButton onClick={toggleMode}>
+              {mode == "light" ?  <DarkModeIcon /> : <LightModeIcon />}
+        </IconButton>
+</Tooltip>
         <Box sx={{flexGrow:1}}>
           <Button color='inherit' component={Link} to ='/'> Home </Button>
           <Button color='inherit' component={Link} to ='/Cart'> MyCart </Button>

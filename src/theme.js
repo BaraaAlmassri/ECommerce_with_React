@@ -18,8 +18,8 @@ const darkPallete = {
       main : "#7C3AED",
   },
   background : {
-    default : '#171010',
-    paper:"#1e1e1e"
+   
+  
   },
   text : {
     primary : "#f7f7f7"
@@ -29,6 +29,14 @@ const darkPallete = {
 export const getTheme = (mode)=>{
   return createTheme ({
     palette:mode === 'light' ? lightPallete : darkPallete,
+    typography: {
+      button : {
+        textTransform:"capitalize"
+      }
+    },
+    shape : {
+      borderRadius : 20
+    }
   })
 }
 
