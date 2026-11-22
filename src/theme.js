@@ -1,21 +1,22 @@
 import { createTheme, Paper } from "@mui/material";
 
 const lightPallete = {
-  mode : 'light',
-  primary : {
-      main : "#7C3AED",
+  mode: "light",
+  primary: {
+    main: "#7C3AED",
+    contrastText: "#FFFFFF",
   },
-  background : {
-    default : '#f7f7f7'
+  background: {
+    default: "#f7f7f7",
   },
-  text : {
-    primary : "#171010"
-  }
-}
+  text: {
+    primary: "#171010",
+  },
+};
 const darkPallete = {
   mode : 'dark',
   primary : {
-      main : "#7C3AED",
+      main : "#fff",
   },
   background : {
    
@@ -35,7 +36,7 @@ export const getTheme = (mode)=>{
       }
     },
     shape : {
-      borderRadius : 20
+      borderRadius :20
     }
   })
 }
