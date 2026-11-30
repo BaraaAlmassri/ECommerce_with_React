@@ -9,6 +9,7 @@ import SendCode from "./pages/code/SendCode";
 import ProductsDetails from "./pages/proddetails/ProductsDetails";
 import Cart from "./pages/cart/Cart";
 import ProtectedRouter from "./ProtectedRouter";
+import Checkout from "./pages/checkout/Checkout";
 
 const router = createBrowserRouter([
   {
@@ -28,7 +29,12 @@ const router = createBrowserRouter([
             element : <ProtectedRouter></ProtectedRouter>,
             children:[
                 {
-                    path:'/Cart'
+                    path:'/Cart',
+                    element:<Cart />
+                },
+                {
+                    path:'/Checkout',
+                    element:<Checkout />
                 }
             ]
         }

@@ -66,6 +66,10 @@ export default function Cart() {
 
                 <CartSummary total={data?.cartTotal} />
             </Box>
+
+            <Button variant='contained' component={Link} to ='/Checkout'>
+                Proceed to Checkout
+            </Button>
         </Box>
     )
 }
