@@ -8,6 +8,7 @@ import Resetpassword from "./pages/reset/Resetpassword";
 import SendCode from "./pages/code/SendCode";
 import ProductsDetails from "./pages/proddetails/ProductsDetails";
 import Cart from "./pages/cart/Cart";
+import ProtectedRouter from "./ProtectedRouter";
 
 const router = createBrowserRouter([
   {
@@ -21,9 +22,15 @@ const router = createBrowserRouter([
         {
             path:'/products/:id',
             element : <ProductsDetails />
-        },{
-            path:"/cart",
-            element:<Cart />
+        },
+
+        {
+            element : <ProtectedRouter></ProtectedRouter>,
+            children:[
+                {
+                    path:'/Cart'
+                }
+            ]
         }
     ]
   },

@@ -10,7 +10,7 @@ export default function Categories() {
     const {t} = useTranslation();
 
     if (isPending) return <CircularProgress></CircularProgress>
-    if (isError) return <Alert severity='error'>Failed to load Categories</Alert>
+    if (isError) return <Alert severity='error'>{t("home.loadCategoriesError")}</Alert>
 
   return (
     <Box>
