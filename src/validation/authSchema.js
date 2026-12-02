@@ -37,3 +37,10 @@ export const resetSchema = yup.object({
        
 
 })
+
+export const changePasswordSchema = yup.object({
+    CurrentPassword:yup.string().required('Current Password is required'),
+    NewPassword:resetSchema.fields.newPassword,
+    ConfirmNewPassword:yup.string().required('Confirm New Password is required')
+        .oneOf([yup.ref('NewPassword')], 'Passwords must match'),
+})
