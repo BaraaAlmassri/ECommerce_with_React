@@ -2,8 +2,14 @@ import { Button, Dialog, DialogActions, DialogContent, DialogTitle, TextField, T
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import useChangeEmail from '../../hooks/useChangeEmail'
+import { useNavigate } from 'react-router-dom'
+import { useQueryClient } from '@tanstack/react-query'
+import { useAuthStore } from '../../store/useAuthStore'
 
 export default function ChangeEmailDialog({ email, onClose }) {
+    const navigate = useNavigate();
+    const queryClient = useQueryClient();
+    const logout = useAuthStore((state)=> state.logout);
     const { register, handleSubmit, formState: { errors } } = useForm({
         defaultValues: {
             NewEmail: ''
@@ -21,6 +27,8 @@ export default function ChangeEmailDialog({ email, onClose }) {
                 }
                 toast.success(data.message);
                 onClose();
+                logout(queryClient);
+                navigate('/login');
             },
             onError: (error) => {
                 toast.error(error.response?.data?.message || error.message || 'Failed to change email');

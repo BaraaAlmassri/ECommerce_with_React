@@ -8,8 +8,10 @@ export const useAuthStore = create((set)=>({
         set({token:newToken})
     } , 
 
-    logout:()=>{
+    logout:(queryClient)=>{
         localStorage.removeItem('token');
         set({token:null})
+        queryClient.removeQueries({queryKey:['profile']});
+        queryClient.removeQueries({queryKey:['cart']});
     }
 }))

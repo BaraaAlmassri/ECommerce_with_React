@@ -4,8 +4,14 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { toast } from 'react-toastify'
 import { changePasswordSchema } from '../../validation/authSchema'
 import useChangePassword from '../../hooks/useChangePassword'
+import { useNavigate } from 'react-router-dom'
+import { useQueryClient } from '@tanstack/react-query'
+import { useAuthStore } from '../../store/useAuthStore'
 
 export default function ChangePasswordDialog({ onClose }) {
+    const navigate = useNavigate();
+    const queryClient = useQueryClient();
+    const logout = useAuthStore((state)=> state.logout);
     const { register, handleSubmit, formState: { errors } } = useForm({
         defaultValues: {
             CurrentPassword: '',
@@ -26,6 +32,8 @@ export default function ChangePasswordDialog({ onClose }) {
                 }
                 toast.success(data?.message || 'Password changed successfully');
                 onClose();
+                logout(queryClient);
+                navigate('/login');
             },
             onError: (error) => {
                 toast.error(error.response?.data?.message || error.message || 'Failed to change password');

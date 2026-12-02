@@ -7,8 +7,10 @@ import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import { useLangStore } from '../../store/langStore'
 import { useTranslation } from 'react-i18next';
+import { useQueryClient } from '@tanstack/react-query';
 
 export default function Navbar() {
+  const queryClient = useQueryClient();
     const { t } = useTranslation();
   const token = useAuthStore((state) => state.token)
   const logout = useAuthStore((state)=> state.logout)
@@ -47,7 +49,7 @@ export default function Navbar() {
           <Button color='inherit' component={Link} to ='/Cart'>{t("nav.myCart")} </Button>
 
           {token ? <>
-          <Button color='inherit'  onClick={logout}> {t("nav.logout")}</Button>
+          <Button color='inherit'  onClick={()=>logout(queryClient)}> {t("nav.logout")}</Button>
           </> : <>    <Button color='inherit'  component={Link} to ='/login'>{t("nav.login")} </Button>
           <Button color='inherit'  component={Link} to ='/register'> {t("nav.register")} </Button></>}
        
