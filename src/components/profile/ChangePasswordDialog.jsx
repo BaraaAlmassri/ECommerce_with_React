@@ -2,7 +2,7 @@ import { Button, Dialog, DialogActions, DialogContent, DialogTitle, TextField } 
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { toast } from 'react-toastify'
-import { changePasswordSchema } from '../../validation/authSchema'
+import { changePasswordSchema } from '../../validation/profileSchema'
 import useChangePassword from '../../hooks/useChangePassword'
 import { useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
