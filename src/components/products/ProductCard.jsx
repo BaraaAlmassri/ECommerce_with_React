@@ -10,7 +10,7 @@ export default function ProductCard({product}) {
             <CardMedia component={'img'}  image={product.image}/>
             <CardContent >
                 <Typography >{product.name}</Typography>
-                <Rating value={product.Rating} readOnly></Rating>
+                <Rating value={product.rate ?? product.Rating} readOnly></Rating>
                 <Typography variant='h6' color='primary'>${product.price}</Typography>
             </CardContent>
         </CardActionArea>
