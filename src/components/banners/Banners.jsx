@@ -1,4 +1,4 @@
-import { Box, Card, CardActionArea, CardContent, CardMedia, Typography } from '@mui/material'
+import { Box, Card, CardActionArea, CardMedia } from '@mui/material'
 import { Link } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay, Navigation, Pagination } from 'swiper/modules'
@@ -31,11 +31,7 @@ export default function Banners({banners}) {
                                 component={banner.linkType === 'Category' ? Link : 'div'}
                                 to={banner.linkType === 'Category' ? `/products/category/${banner.linkValue}` : undefined}
                             >
-                                <CardMedia component={'img'} image={banner.image} alt={banner.title} sx={{height:{xs:220, md:360}, objectFit:'contain'}} />
-                                <CardContent>
-                                    <Typography variant='h5' component={'h2'}>{banner.title}</Typography>
-                                    <Typography>{banner.subtitle}</Typography>
-                                </CardContent>
+                                <CardMedia component={'img'} image={banner.image} alt={banner.title} sx={{width:'100%', height:'auto'}} />
                             </CardActionArea>
                         </Card>
                     </SwiperSlide>
