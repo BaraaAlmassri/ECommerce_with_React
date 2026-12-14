@@ -17,6 +17,9 @@ export default function Home() {
       <Banners banners={data.banners} />
       <HomeCategories categories={data.categories} />
       <ProductSection title={t('home.deals')} products={data.deals} />
+      <ProductSection title={t('home.newArrivals')} products={data.newArrivals} />
+      <ProductSection title={t('home.bestSellers')} products={data.bestSellers} />
+      <ProductSection title={t('home.topRated')} products={data.topRated} />
     </>}
     {token? <Alert severity='success'> Welcome Back !</Alert> : ''}
     <Products />
