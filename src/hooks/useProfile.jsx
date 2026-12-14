@@ -7,6 +7,7 @@ export default function useProfile() {
 
     const getProfile =  async()=>{
         const response = await authAxiosInstance.get ("/Profile");
+        console.log(response.data);
         return response.data;
     }
 
