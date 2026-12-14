@@ -1,4 +1,4 @@
-import Categories from '../../components/category/Categories'
+import HomeCategories from '../../components/category/HomeCategories'
 import Products from '../../components/products/Products'
 import { useAuthStore } from '../../store/useAuthStore'
 import { Alert, CircularProgress } from '@mui/material'
@@ -10,9 +10,11 @@ export default function Home() {
   const {data, isPending, isError} = useHome();
   return (
     <>
-    {isPending ? <CircularProgress /> : isError ? <Alert severity='error'>Failed to load banners</Alert> : <Banners banners={data.banners} />}
+    {isPending ? <CircularProgress /> : isError ? <Alert severity='error'>Failed to load banners</Alert> : <>
+      <Banners banners={data.banners} />
+      <HomeCategories categories={data.categories} />
+    </>}
     {token? <Alert severity='success'> Welcome Back !</Alert> : ''}
-    <Categories />
     <Products />
     </>
   )
