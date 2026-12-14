@@ -9,6 +9,7 @@
     "myCart": "My Cart"
   },
   "home": {
+    "deals": "Deals",
     "categories": "Categories",
     "products": "Products",
     "loadCategoriesError": "Failed to load categories",

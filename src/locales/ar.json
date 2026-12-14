@@ -9,6 +9,7 @@
     "myCart": "سلتي"
   },
   "home": {
+    "deals": "العروض",
     "categories": "التصنيفات",
     "products": "المنتجات",
     "loadCategoriesError": "فشل تحميل التصنيفات",
