@@ -20,6 +20,13 @@
     "loadProductsError": "فشل تحميل المنتجات"
   },
   "products": {
+    "addReview": "إضافة تقييم",
+    "rating": "التقييم",
+    "ratingRequired": "اختر تقييمًا من 1 إلى 5",
+    "comment": "التعليق",
+    "cancel": "إلغاء",
+    "submittingReview": "جارٍ الإرسال...",
+    "addReviewError": "فشل إضافة التقييم",
     "addToCart": "أضف إلى السلة",
     "adding...": "جارٍ الإضافة...",
     "inStock": "متوفر",

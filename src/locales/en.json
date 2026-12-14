@@ -20,6 +20,13 @@
     "loadProductsError": "Failed to load products"
   },
   "products": {
+    "addReview": "Add Review",
+    "rating": "Rating",
+    "ratingRequired": "Select a rating between 1 and 5",
+    "comment": "Comment",
+    "cancel": "Cancel",
+    "submittingReview": "Submitting...",
+    "addReviewError": "Failed to add review",
     "addToCart": "Add To Cart",
     "adding...": "Adding...",
     "inStock": "In Stock",

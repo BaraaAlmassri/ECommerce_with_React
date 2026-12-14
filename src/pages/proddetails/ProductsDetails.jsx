@@ -1,4 +1,4 @@
-import React from 'react'
+import { useState } from 'react'
 import UseProductDetails from '../../hooks/UseProductDetails'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Alert, Box, Button, Card, CardContent, CardMedia, Chip, CircularProgress, Divider, Rating, Typography } from '@mui/material';
@@ -7,9 +7,11 @@ import useAddToCart from '../../hooks/useAddToCart';
 import { useAuthStore } from '../../store/useAuthStore';
 import { Slide, toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
+import AddReviewDialog from '../../components/products/AddReviewDialog';
 export default function ProductsDetails() {
 
 const { t } = useTranslation();
+    const [openReview, setOpenReview] = useState(false);
     const token = useAuthStore((state) => state.token)
 
     const navigate = useNavigate()
@@ -27,6 +29,14 @@ const { t } = useTranslation();
 
     const inStock = data.quantity > 0;
 
+
+    const handleAddReview = () => {
+        if (!token) {
+            navigate('/login');
+            return;
+        }
+        setOpenReview(true);
+    }
 
     const handleAddToCart = () => {
         if (!token) {
@@ -102,6 +112,8 @@ const { t } = useTranslation();
 
             </Box>
             <Divider sx={{ mt: 3, borderBottomWidth: 3 }}></Divider>
+            <Button variant='contained' sx={{mt:2}} onClick={handleAddReview}>{t('products.addReview')}</Button>
+            {openReview && <AddReviewDialog key={id} productId={id} onClose={()=>setOpenReview(false)} />}
 
             {data.reviews.map((review) =>
                 <ReviewItem review={review} />
