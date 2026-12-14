@@ -1,4 +1,5 @@
 import HomeCategories from '../../components/category/HomeCategories'
+import CategorySections from '../../components/category/CategorySections'
 import Products from '../../components/products/Products'
 import { useAuthStore } from '../../store/useAuthStore'
 import { Alert, CircularProgress } from '@mui/material'
@@ -20,6 +21,7 @@ export default function Home() {
       <ProductSection title={t('home.newArrivals')} products={data.newArrivals} />
       <ProductSection title={t('home.bestSellers')} products={data.bestSellers} />
       <ProductSection title={t('home.topRated')} products={data.topRated} />
+      <CategorySections categorySections={data.categorySections} />
     </>}
     {token? <Alert severity='success'> Welcome Back !</Alert> : ''}
     <Products />

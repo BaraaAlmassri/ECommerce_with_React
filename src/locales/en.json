@@ -13,6 +13,7 @@
     "newArrivals": "New Arrivals",
     "bestSellers": "Best Sellers",
     "topRated": "Top Rated",
+    "viewAll": "View All",
     "categories": "Categories",
     "products": "Products",
     "loadCategoriesError": "Failed to load categories",
