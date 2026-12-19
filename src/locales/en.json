@@ -24,6 +24,8 @@
     "defaultSort": "Default",
     "priceLowToHigh": "Price: Low to High",
     "priceHighToLow": "Price: High to Low",
+    "nameAToZ": "Name: A to Z",
+    "nameZToA": "Name: Z to A",
     "pagination": "Product pages",
     "goToPage": "Go to page {{page}}",
     "nextPage": "Go to next page",

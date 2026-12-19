@@ -9,8 +9,8 @@ export default function Products() {
     const [sort, setSort] = useState('default');
    const {data , isPending , isError} = UseProducts({
     page,
-    sortBy:sort == 'default' ? undefined : 'price',
-    ascending:sort == 'default' ? undefined : sort == 'priceAsc'
+    sortBy:sort == 'default' ? undefined : sort.startsWith('price') ? 'price' : 'name',
+    ascending:sort == 'default' ? undefined : sort.endsWith('Asc')
    });
    if (isPending) return <CircularProgress></CircularProgress>
    if(isError) return <Alert severity='error'>{t('home.loadProductsError')}</Alert>
@@ -29,6 +29,8 @@ export default function Products() {
             <MenuItem value='default'>{t('products.defaultSort')}</MenuItem>
             <MenuItem value='priceAsc'>{t('products.priceLowToHigh')}</MenuItem>
             <MenuItem value='priceDesc'>{t('products.priceHighToLow')}</MenuItem>
+            <MenuItem value='nameAsc'>{t('products.nameAToZ')}</MenuItem>
+            <MenuItem value='nameDesc'>{t('products.nameZToA')}</MenuItem>
           </Select>
          </FormControl>
          <Box sx={{display:'grid' , gap:2 , gridTemplateColumns:{

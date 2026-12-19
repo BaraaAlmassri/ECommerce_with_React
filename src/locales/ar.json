@@ -24,6 +24,8 @@
     "defaultSort": "الافتراضي",
     "priceLowToHigh": "السعر: من الأقل إلى الأعلى",
     "priceHighToLow": "السعر: من الأعلى إلى الأقل",
+    "nameAToZ": "الاسم: من أ إلى ي",
+    "nameZToA": "الاسم: من ي إلى أ",
     "pagination": "صفحات المنتجات",
     "goToPage": "انتقل إلى الصفحة {{page}}",
     "nextPage": "انتقل إلى الصفحة التالية",
