@@ -49,6 +49,7 @@ export default function Navbar() {
           <Button color='inherit' component={Link} to ='/Cart'>{t("nav.myCart")} </Button>
 
           {token ? <>
+          <Button color='inherit' component={Link} to='/profile'>{t("nav.myProfile")}</Button>
           <Button color='inherit'  onClick={()=>logout(queryClient)}> {t("nav.logout")}</Button>
           </> : <>    <Button color='inherit'  component={Link} to ='/login'>{t("nav.login")} </Button>
           <Button color='inherit'  component={Link} to ='/register'> {t("nav.register")} </Button></>}

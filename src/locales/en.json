@@ -2,6 +2,7 @@
 {
   "nav": {
     "home": "Home",
+    "myProfile": "My Profile",
     "login": "Login",
     "register": "Register",
     "logout": "Logout",
