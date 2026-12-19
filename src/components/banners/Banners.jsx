@@ -13,7 +13,21 @@ export default function Banners({banners}) {
     if (banners.length == 0) return null;
 
     return (
-        <Box sx={{mb:4}}>
+        <Box sx={(theme)=>({
+            borderRadius:1, overflow:'hidden', border:1, borderColor:'divider', bgcolor:'background.image',
+            '& .swiper':{
+                '--swiper-theme-color':theme.palette.primary.main,
+                '--swiper-navigation-size':'16px',
+                pb:banners.length > 1 ? '52px' : 0
+            },
+            '& .swiper-button-prev, & .swiper-button-next':{
+                top:'auto', bottom:10, mt:0, width:32, height:32, borderRadius:'50%', bgcolor:'background.paper', border:1, borderColor:'divider'
+            },
+            '& .swiper-button-prev':{left:16},
+            '& .swiper-button-next':{right:16},
+            '& .swiper-horizontal > .swiper-pagination-bullets':{bottom:14, left:56, right:56, width:'auto'},
+            '& .swiper-pagination-bullet':{bgcolor:'primary.main'}
+        })}>
             <Swiper
                 key={lang}
                 dir={lang == 'ar' ? 'rtl' : 'ltr'}
@@ -26,12 +40,13 @@ export default function Banners({banners}) {
             >
                 {banners.map((banner)=>
                     <SwiperSlide key={banner.id}>
-                        <Card>
+                        <Card sx={{aspectRatio:'5 / 2', maxHeight:480, borderRadius:0, boxShadow:'none', bgcolor:'background.image'}}>
                             <CardActionArea
                                 component={banner.linkType === 'Category' ? Link : 'div'}
                                 to={banner.linkType === 'Category' ? `/products/category/${banner.linkValue}` : undefined}
+                                sx={{height:'100%'}}
                             >
-                                <CardMedia component={'img'} image={banner.image} alt={banner.title} sx={{width:'100%', height:'auto'}} />
+                                <CardMedia component={'img'} image={banner.image} alt={banner.title} sx={{width:'100%', height:'100%', objectFit:'contain'}} />
                             </CardActionArea>
                         </Card>
                     </SwiperSlide>

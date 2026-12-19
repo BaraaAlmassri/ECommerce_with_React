@@ -51,7 +51,15 @@ export default function Products() {
              )}
          </Box>
          <Pagination
-          sx={{mt:3}}
+          color='primary'
+          sx={{
+            my:4,
+            '& .MuiPagination-ul':{justifyContent:'center', rowGap:1},
+            '& .MuiPaginationItem-root':{
+              color:'primary.main',
+              '&.Mui-selected, &.Mui-selected:hover':{bgcolor:'primary.main', color:'primary.contrastText'}
+            }
+          }}
           count={Math.ceil(data.totalCount / data.limit)}
           page={data.page}
           onChange={(event, value)=>setPage(value)}

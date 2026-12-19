@@ -1,6 +1,8 @@
 
 {
   "nav": {
+    "darkMode": "Switch to dark mode",
+    "lightMode": "Switch to light mode",
     "home": "Home",
     "myProfile": "My Profile",
     "login": "Login",
@@ -9,7 +11,22 @@
     "switchLanguage": "العربية",
     "myCart": "My Cart"
   },
+  "footer": {
+    "description": "Discover products for your home, your style, and your everyday life. Explore the KaShop collection in one place.",
+    "quickLinks": "Quick Links",
+    "myAccount": "My Account",
+    "myOrders": "My Orders",
+    "forgotPassword": "Forgot Password?",
+    "explore": "Explore KaShop",
+    "exploreDescription": "Find the latest arrivals, browse our deals, and discover our best-selling products on the Home page.",
+    "browseStore": "Browse the store",
+    "copyright": "© {{year}} KaShop. All rights reserved.",
+    "tagline": "Discover your next everyday favorite.",
+    "navigation": "Footer navigation"
+  },
   "home": {
+    "loadHomeError": "Failed to load Home",
+    "welcomeBack": "Welcome back!",
     "deals": "Deals",
     "newArrivals": "New Arrivals",
     "bestSellers": "Best Sellers",
@@ -21,6 +38,7 @@
     "loadProductsError": "Failed to load products"
   },
   "products": {
+    "imageUnavailable": "Image unavailable",
     "search": "Search products",
     "category": "Category",
     "allCategories": "All Categories",

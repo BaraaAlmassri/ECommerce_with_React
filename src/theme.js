@@ -1,29 +1,35 @@
-import { createTheme, Paper } from "@mui/material";
+import { createTheme } from "@mui/material";
 
 const lightPallete = {
   mode: "light",
   primary: {
-    main: "#7C3AED",
+    main: "#0F766E",
+    dark: "#005C55",
     contrastText: "#FFFFFF",
   },
-  background: {
-    default: "#f7f7f7",
-  },
+  secondary: { main: "#F59E8B", dark: "#904B3C", contrastText: "#172B3A" },
+  warning: { main: "#F4B740" },
+  background: { default: "#F6F9FF", paper: "#FFFFFF", section: "#ECF5FF", image: "#E1F0FF", alternate: "#D0E5F9" },
+  divider: "#E2E8F0",
   text: {
-    primary: "#171010",
+    primary: "#172B3A",
+    secondary: "#3E4947",
   },
 };
 const darkPallete = {
   mode : 'dark',
   primary : {
-      main : "#fff",
+      main : "#60C6BA",
+      dark : "#0F766E",
+      contrastText : "#102522",
   },
-  background : {
-   
-  
-  },
+  secondary: { main: "#F59E8B", dark: "#904B3C", contrastText: "#172B3A" },
+  warning: { main: "#F4B740" },
+  background: { default: "#101D27", paper: "#172B3A", section: "#142633", image: "#203847", alternate: "#294656" },
+  divider: "#344C59",
   text : {
-    primary : "#f7f7f7"
+    primary : "#F1F6FA",
+    secondary : "#B9CBCF"
   }
 }
 
@@ -35,11 +41,19 @@ export const getTheme = (mode,direction)=>{
       button : {
         textTransform:"capitalize"
       }, 
-      fontFamily: direction == "rtl" ? 'cairo' : 'Roboto'
+      fontFamily: direction == "rtl" ? 'Cairo, sans-serif' : 'Poppins, sans-serif',
+      h2: { fontWeight:700 },
+      h5: { fontWeight:700, letterSpacing:'-0.025em' },
+      h6: { fontWeight:700 },
     },
     shape : {
-      borderRadius :20
+      borderRadius :16
     },
+    components: {
+      MuiButton: { styleOverrides: { root: { borderRadius:10, fontWeight:600 }, contained: { boxShadow:'none' } } },
+      MuiCard: { styleOverrides: { root: { backgroundImage:'none' } } },
+      MuiRating: { styleOverrides: { iconFilled: ({theme})=>({color:theme.palette.warning.main}) } }
+    }
   })
 }
 

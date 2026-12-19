@@ -1,6 +1,8 @@
 
 {
   "nav": {
+    "darkMode": "التبديل إلى الوضع الداكن",
+    "lightMode": "التبديل إلى الوضع الفاتح",
     "home": "الرئيسية",
     "myProfile": "ملفي الشخصي",
     "login": "تسجيل الدخول",
@@ -9,7 +11,22 @@
     "switchLanguage": "English",
     "myCart": "سلتي"
   },
+  "footer": {
+    "description": "اكتشف منتجات لمنزلك وأناقتك وحياتك اليومية. تصفح تشكيلة كاشوب في مكان واحد.",
+    "quickLinks": "روابط سريعة",
+    "myAccount": "حسابي",
+    "myOrders": "طلباتي",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "explore": "استكشف كاشوب",
+    "exploreDescription": "اكتشف أحدث المنتجات وتصفح العروض والمنتجات الأكثر مبيعًا على الصفحة الرئيسية.",
+    "browseStore": "تصفح المتجر",
+    "copyright": "© {{year}} KaShop. جميع الحقوق محفوظة.",
+    "tagline": "اكتشف ما يناسب يومك.",
+    "navigation": "روابط التذييل"
+  },
   "home": {
+    "loadHomeError": "فشل تحميل الصفحة الرئيسية",
+    "welcomeBack": "أهلًا بعودتك!",
     "deals": "العروض",
     "newArrivals": "وصل حديثًا",
     "bestSellers": "الأكثر مبيعًا",
@@ -21,6 +38,7 @@
     "loadProductsError": "فشل تحميل المنتجات"
   },
   "products": {
+    "imageUnavailable": "الصورة غير متوفرة",
     "search": "البحث عن المنتجات",
     "category": "التصنيف",
     "allCategories": "جميع التصنيفات",
