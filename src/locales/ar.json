@@ -38,6 +38,13 @@
     "loadProductsError": "فشل تحميل المنتجات"
   },
   "products": {
+    "breadcrumbs": "مسار التنقل",
+    "categoryTitle": "منتجات {{name}}",
+    "productsByCategory": "المنتجات حسب التصنيف",
+    "loadingProducts": "جارٍ تحميل المنتجات",
+    "loadCategoryProductsError": "فشل تحميل منتجات التصنيف",
+    "noCategoryProducts": "لا توجد منتجات في هذا التصنيف",
+    "resultsCount": "النتائج: {{count}}",
     "imageUnavailable": "الصورة غير متوفرة",
     "search": "البحث عن المنتجات",
     "category": "التصنيف",

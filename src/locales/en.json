@@ -38,6 +38,13 @@
     "loadProductsError": "Failed to load products"
   },
   "products": {
+    "breadcrumbs": "Breadcrumb navigation",
+    "categoryTitle": "{{name}} Products",
+    "productsByCategory": "Products by Category",
+    "loadingProducts": "Loading products",
+    "loadCategoryProductsError": "Failed to load category products",
+    "noCategoryProducts": "No products found in this category",
+    "resultsCount": "Results: {{count}}",
     "imageUnavailable": "Image unavailable",
     "search": "Search products",
     "category": "Category",
