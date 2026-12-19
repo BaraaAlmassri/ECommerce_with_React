@@ -20,6 +20,14 @@
     "loadProductsError": "Failed to load products"
   },
   "products": {
+    "sortBy": "Sort by",
+    "defaultSort": "Default",
+    "priceLowToHigh": "Price: Low to High",
+    "priceHighToLow": "Price: High to Low",
+    "pagination": "Product pages",
+    "goToPage": "Go to page {{page}}",
+    "nextPage": "Go to next page",
+    "previousPage": "Go to previous page",
     "addReview": "Add Review",
     "rating": "Rating",
     "ratingRequired": "Select a rating between 1 and 5",

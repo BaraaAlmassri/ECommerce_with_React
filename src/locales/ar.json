@@ -20,6 +20,14 @@
     "loadProductsError": "فشل تحميل المنتجات"
   },
   "products": {
+    "sortBy": "ترتيب حسب",
+    "defaultSort": "الافتراضي",
+    "priceLowToHigh": "السعر: من الأقل إلى الأعلى",
+    "priceHighToLow": "السعر: من الأعلى إلى الأقل",
+    "pagination": "صفحات المنتجات",
+    "goToPage": "انتقل إلى الصفحة {{page}}",
+    "nextPage": "انتقل إلى الصفحة التالية",
+    "previousPage": "انتقل إلى الصفحة السابقة",
     "addReview": "إضافة تقييم",
     "rating": "التقييم",
     "ratingRequired": "اختر تقييمًا من 1 إلى 5",
