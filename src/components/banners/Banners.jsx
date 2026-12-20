@@ -17,8 +17,7 @@ export default function Banners({banners}) {
             borderRadius:1, overflow:'hidden', border:1, borderColor:'divider', bgcolor:'background.image',
             '& .swiper':{
                 '--swiper-theme-color':theme.palette.primary.main,
-                '--swiper-navigation-size':'16px',
-                pb:banners.length > 1 ? '52px' : 0
+                '--swiper-navigation-size':'16px'
             },
             '& .swiper-button-prev, & .swiper-button-next':{
                 top:'auto', bottom:10, mt:0, width:32, height:32, borderRadius:'50%', bgcolor:'background.paper', border:1, borderColor:'divider'
@@ -40,13 +39,13 @@ export default function Banners({banners}) {
             >
                 {banners.map((banner)=>
                     <SwiperSlide key={banner.id}>
-                        <Card sx={{aspectRatio:'5 / 2', maxHeight:480, borderRadius:0, boxShadow:'none', bgcolor:'background.image'}}>
+                        <Card sx={{width:'100%', aspectRatio:'5 / 2', borderRadius:0, boxShadow:'none', bgcolor:'background.image'}}>
                             <CardActionArea
                                 component={banner.linkType === 'Category' ? Link : 'div'}
                                 to={banner.linkType === 'Category' ? `/products/category/${banner.linkValue}` : undefined}
-                                sx={{height:'100%'}}
+                                sx={{width:'100%', height:'100%', display:'flex', alignItems:'center', justifyContent:'center'}}
                             >
-                                <CardMedia component={'img'} image={banner.image} alt={banner.title} sx={{width:'100%', height:'100%', objectFit:'contain'}} />
+                                <CardMedia component={'img'} image={banner.image} alt={banner.title} sx={{display:'block', width:'100%', height:'100%', objectFit:'contain', objectPosition:'center'}} />
                             </CardActionArea>
                         </Card>
                     </SwiperSlide>
