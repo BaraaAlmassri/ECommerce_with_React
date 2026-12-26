@@ -12,6 +12,14 @@
     "myCart": "My Cart"
   },
   "auth": {
+    "loginLabel": "Your KaShop account",
+    "welcomeBack": "Welcome Back",
+    "loginDescription": "Sign in to your account and pick up where you left off.",
+    "loginWelcomeTitle": "Great to see you again.",
+    "loginWelcomeDescription": "Discover your favorite products and enjoy shopping with KaShop.",
+    "signingIn": "Signing in...",
+    "noAccount": "Don't have an account?",
+    "loginFailed": "Login Failed",
     "registerLabel": "A little more you",
     "createAccount": "Create Account",
     "registerDescription": "Welcome to KaShop. Enter your details to get started.",

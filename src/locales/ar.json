@@ -12,6 +12,14 @@
     "myCart": "سلتي"
   },
   "auth": {
+    "loginLabel": "حسابك في كاشوب",
+    "welcomeBack": "أهلًا بعودتك",
+    "loginDescription": "سجل الدخول إلى حسابك وتابع من حيث توقفت.",
+    "loginWelcomeTitle": "سعداء برؤيتك مجددًا.",
+    "loginWelcomeDescription": "اكتشف منتجاتك المفضلة واستمتع بالتسوق مع كاشوب.",
+    "signingIn": "جارٍ تسجيل الدخول...",
+    "noAccount": "ليس لديك حساب؟",
+    "loginFailed": "فشل تسجيل الدخول",
     "registerLabel": "تجربة أقرب إليك",
     "createAccount": "إنشاء حساب",
     "registerDescription": "أهلًا بك في كاشوب. أدخل بياناتك للبدء.",
