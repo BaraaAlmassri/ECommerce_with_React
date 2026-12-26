@@ -1,79 +1,44 @@
-import { Alert, Box, Button, Container, TextField, Typography } from '@mui/material'
-import React, { useState } from 'react'
+import { Container, Paper } from '@mui/material'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { yupResolver } from "@hookform/resolvers/yup"
+import { yupResolver } from '@hookform/resolvers/yup'
 import { registerSchema } from '../../validation/authSchema'
 import axios from 'axios'
-import { Link, useNavigate } from 'react-router-dom'
-
+import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import Navbar from '../../components/navbar/Navbar'
+import Footer from '../../components/footer/Footer'
+import AuthWelcomePanel from '../../components/auth/AuthWelcomePanel'
+import RegisterForm from '../../components/auth/RegisterForm'
 
 export default function Register() {
-
-    const [serverError , setServerError] = useState(null);
-    const [success , setSuccess] = useState(false);
+    const [serverError, setServerError] = useState(null);
     const navigate = useNavigate();
+    const {t} = useTranslation();
+    const {register, handleSubmit, formState:{errors, isSubmitting}} = useForm({
+        resolver:yupResolver(registerSchema), mode:'onBlur'
+    });
 
-        const{register , handleSubmit , formState: { errors,isSubmitting }} = useForm({
-    resolver: yupResolver(registerSchema), mode:'onBlur'
-  })
-
-
-        const onSubmit = async (values)=>{
-            console.log(values);
-            try {
-                const response = await axios.post("https://knowledgeshop.runasp.net/api/auth/Account/Register",values)
-                setSuccess(true);
-                navigate('/login');
-            }catch(err){
-                console.log(err.response);
-                setServerError("Registration Failed");
-            }
-
-
+    const onSubmit = async (values)=>{
+        try {
+            await axios.post('https://knowledgeshop.runasp.net/api/auth/Account/Register', values);
+            navigate('/login');
+        } catch (err) {
+            console.log(err.response);
+            setServerError(t('auth.registrationFailed'));
         }
+    }
 
-
-  return (
-    <Container maxWidth='sm'>
-            <Box sx={{ bgcolor: 'white', boxShadow: 3, p: 4, borderRadius: 2, mt: 3 }}>
-                <Typography component='h1' variant='h4' sx={{textAlign:'center'}}>Create Account</Typography>
-                  {serverError ? <Alert severity='error'> {serverError}</Alert> : null}
-                <Box component={'form'} onSubmit={handleSubmit(onSubmit)}>
-
-                    <TextField label='Full Name' fullWidth margin='normal'  {...register('fullName')}
-                     error={errors.fullName} helperText={errors.fullName?.message}>
-                        
-                    </TextField>
-
-                  
-
-                    <TextField label='User Name' fullWidth margin='normal' {...register('userName')}
-                     error={errors.userName} helperText={errors.userName?.message}>
-
-                    </TextField>
-                    <TextField label='Email' fullWidth margin='normal' {...register('email')}
-                     error={errors.email} helperText={errors.email?.message}>
-
-                    </TextField>
-                    <TextField label='Password' fullWidth margin='normal' {...register('password')}
-                     error={errors.password} helperText={errors.password?.message}>
-
-                    </TextField>
-                    <TextField label='Phone Number' fullWidth margin='normal' {...register('phoneNumber')}
-                     error={errors.phoneNumber} helperText={errors.phoneNumber?.message}>
-
-                    </TextField>
-                   
-                          <Button type='submit' variant='contained' fullWidth sx={{ mt: 2 }}
-                        
-                                          disabled={isSubmitting}
-                        
-                                       >{isSubmitting ? "Loading...." : "Register"}</Button>
-                                       <Typography variant='body2' sx={{ mt: 2, textAlign: 'center' }}>Already have an account?
-                                          <Link to='/login'>Login</Link>
-                                       </Typography>
-                </Box>
-            </Box>
-    </Container>
-  )
+    return (
+        <>
+            <Navbar />
+            <Container component='main' maxWidth={false} sx={{maxWidth:1100, px:{xs:2, sm:3}, py:{xs:3, sm:5, md:7}}}>
+                <Paper elevation={0} sx={{display:'grid', gridTemplateColumns:{xs:'minmax(0,1fr)', md:'minmax(0,2fr) minmax(0,3fr)'}, border:1, borderColor:'divider', overflow:'hidden', boxShadow:'0 12px 48px rgba(0,0,0,0.06)'}}>
+                    <AuthWelcomePanel title={t('auth.welcomeTitle')} description={t('auth.welcomeDescription')} />
+                    <RegisterForm register={register} handleSubmit={handleSubmit} onSubmit={onSubmit} errors={errors} isSubmitting={isSubmitting} serverError={serverError} />
+                </Paper>
+            </Container>
+            <Footer />
+        </>
+    )
 }

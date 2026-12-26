@@ -11,6 +11,27 @@
     "switchLanguage": "English",
     "myCart": "سلتي"
   },
+  "auth": {
+    "registerLabel": "تجربة أقرب إليك",
+    "createAccount": "إنشاء حساب",
+    "registerDescription": "أهلًا بك في كاشوب. أدخل بياناتك للبدء.",
+    "fullName": "الاسم الكامل",
+    "userName": "اسم المستخدم",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "phoneNumber": "رقم الهاتف",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "registering": "جارٍ إنشاء الحساب...",
+    "alreadyHaveAccount": "لديك حساب بالفعل؟",
+    "signIn": "تسجيل الدخول",
+    "registrationFailed": "فشل إنشاء الحساب",
+    "welcomeTitle": "اكتشف مفضلاتك من هنا.",
+    "welcomeDescription": "أنشئ حسابك في كاشوب واكتشف منتجات تناسب حياتك اليومية.",
+    "browseBenefit": "تصفح المنتجات في مختلف التصنيفات",
+    "dealsBenefit": "اكتشف العروض والمنتجات الجديدة",
+    "ordersBenefit": "تابع طلباتك في مكان واحد"
+  },
   "footer": {
     "description": "اكتشف منتجات لمنزلك وأناقتك وحياتك اليومية. تصفح تشكيلة كاشوب في مكان واحد.",
     "quickLinks": "روابط سريعة",

@@ -11,6 +11,27 @@
     "switchLanguage": "العربية",
     "myCart": "My Cart"
   },
+  "auth": {
+    "registerLabel": "A little more you",
+    "createAccount": "Create Account",
+    "registerDescription": "Welcome to KaShop. Enter your details to get started.",
+    "fullName": "Full Name",
+    "userName": "User Name",
+    "email": "Email",
+    "password": "Password",
+    "phoneNumber": "Phone Number",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "registering": "Creating account...",
+    "alreadyHaveAccount": "Already have an account?",
+    "signIn": "Sign In",
+    "registrationFailed": "Registration Failed",
+    "welcomeTitle": "Your next favorite starts here.",
+    "welcomeDescription": "Create your KaShop account and make yourself at home. Discover products that fit your everyday life.",
+    "browseBenefit": "Browse products across our categories",
+    "dealsBenefit": "Discover offers and new arrivals",
+    "ordersBenefit": "View your orders in one place"
+  },
   "footer": {
     "description": "Discover products for your home, your style, and your everyday life. Explore the KaShop collection in one place.",
     "quickLinks": "Quick Links",
