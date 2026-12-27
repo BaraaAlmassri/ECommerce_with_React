@@ -105,6 +105,8 @@
     "loadError": "فشل تحميل منتجات السلة"
   },
   "products": {
+    "description": "الوصف",
+    "customerReviews": "آراء العملاء",
     "breadcrumbs": "مسار التنقل",
     "categoryTitle": "منتجات {{name}}",
     "productsByCategory": "المنتجات حسب التصنيف",

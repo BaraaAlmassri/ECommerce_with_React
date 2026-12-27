@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import UseProductDetails from '../../hooks/UseProductDetails'
-import { useNavigate, useParams } from 'react-router-dom'
-import { Alert, Box, Button, Card, CardContent, CardMedia, Chip, CircularProgress, Divider, Rating, Typography } from '@mui/material';
-import ReviewItem from './ReviewItem';
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Alert, Box, Breadcrumbs, CircularProgress, Container, Link as MuiLink, Typography } from '@mui/material';
+import ProductGallery from './ProductGallery';
+import ProductInfo from './ProductInfo';
+import ProductReviews from './ProductReviews';
 import useAddToCart from '../../hooks/useAddToCart';
 import { useAuthStore } from '../../store/useAuthStore';
 import { Slide, toast } from 'react-toastify';
@@ -17,15 +19,15 @@ const { t } = useTranslation();
     const navigate = useNavigate()
 
     const { id } = useParams();
-    console.log(id);
+
 
 
     const { mutate: addToCart, isPending: addToCartPending } = useAddToCart();
     const { data, isPending, isError } = UseProductDetails(id)
-    if (isPending) return <CircularProgress></CircularProgress>
-    if (isError) return <Alert severity='error'> {t("products.loadProductDetailsError")}</Alert>
+    if (isPending) return <Box sx={{display:'flex', justifyContent:'center', py:8}}><CircularProgress aria-label={t('products.loadingProducts')} /></Box>
+    if (isError) return <Container sx={{py:4}}><Alert severity='error'>{t('products.loadProductDetailsError')}</Alert></Container>
 
-    console.log(data);
+
 
     const inStock = data.quantity > 0;
 
@@ -46,7 +48,7 @@ const { t } = useTranslation();
 
         addToCart(data.id, {
             onSuccess: () => {
-                toast.success('Product Added To Cart Successfully', {
+                toast.success(t('products.addToCartSuccess'), {
                     position: "top-right",
                     autoClose: 5000,
                     hideProgressBar: false,
@@ -67,57 +69,17 @@ const { t } = useTranslation();
 
 
     return (
-        <>
-            <Box sx={{
-                display: 'grid', gap: 2, gridTemplateColumns: {
-                    xs: '1fr',
-                    md: '1fr 1fr'
-                }
-            }}>
-
-                <Card>
-
-                    <CardMedia component={'img'} image={data.image} sx={{ maxHeight: 400, objectFit: 'contain' }}>
-
-                    </CardMedia>
-
-
-                    <CardContent>
-
-                    </CardContent>
-                </Card>
-                <Box>
-                    <Typography>
-                        {data.name}
-                    </Typography>
-                    <Rating value={data.rate} readOnly></Rating>
-                    <Typography variant='h4' color='primary'>${data.price}</Typography>
-                    <Chip  label={inStock ? t("products.inStock") : t("products.outStock")} color={inStock > 0 ? "success" : "error"}>
-
-                    </Chip>
-                    <Typography>{data.description}</Typography>
-                    <Button
-  variant="contained"
-  sx={{ mt: 2 }}
-  disabled={!inStock || addToCartPending}
-  onClick={handleAddToCart}
->
-  {addToCartPending
-    ? t("products.adding...")
-    : t("products.addToCart")}
-</Button>
-                </Box>
-
-
-
+        <Container component='main' maxWidth={false} sx={{maxWidth:1280, px:{xs:2, sm:3, lg:4}, py:{xs:3, md:5}}}>
+            <Breadcrumbs aria-label={t('products.breadcrumbs')} sx={{mb:3, '& .MuiBreadcrumbs-ol':{overflowWrap:'anywhere'}}}>
+                <MuiLink component={Link} to='/' underline='hover' color='text.secondary'>{t('nav.home')}</MuiLink>
+                <Typography color='text.primary' sx={{fontSize:14, overflowWrap:'anywhere'}}>{data.name}</Typography>
+            </Breadcrumbs>
+            <Box sx={{display:'grid', gridTemplateColumns:{xs:'minmax(0,1fr)', md:'minmax(0,1.1fr) minmax(0,1fr)'}, alignItems:'start', gap:{xs:3, md:4}}}>
+                <ProductGallery key={data.id} product={data} />
+                <ProductInfo product={data} inStock={inStock} addToCartPending={addToCartPending} onAddToCart={handleAddToCart} />
             </Box>
-            <Divider sx={{ mt: 3, borderBottomWidth: 3 }}></Divider>
-            <Button variant='contained' sx={{mt:2}} onClick={handleAddReview}>{t('products.addReview')}</Button>
+            <ProductReviews product={data} onAddReview={handleAddReview} />
             {openReview && <AddReviewDialog key={id} productId={id} onClose={()=>setOpenReview(false)} />}
-
-            {data.reviews.map((review) =>
-                <ReviewItem review={review} />
-            )}
-        </>
+        </Container>
     )
 }

@@ -105,6 +105,8 @@
     "loadError": "Failed to load cart items"
   },
   "products": {
+    "description": "Description",
+    "customerReviews": "Customer Reviews",
     "breadcrumbs": "Breadcrumb navigation",
     "categoryTitle": "{{name}} Products",
     "productsByCategory": "Products by Category",
